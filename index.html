@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shashank Shekhar Bareth | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=VT323&display=swap');
+        
+        body {
+            font-family: 'IBM Plex Mono', monospace;
+            background-color: #0a0a0a;
+            color: #e0e0e0;
+        }
+        
+        .hacker-bg {
+            background-image: 
+                linear-gradient(rgba(0, 255, 157, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 157, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        .terminal {
+            font-family: 'VT323', monospace;
+            background: #111;
+            border: 1px solid #00ff9d;
+            box-shadow: 0 0 15px rgba(0, 255, 157, 0.3);
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 10px #00ff9d, 0 0 20px #00ff9d;
+        }
+        
+        .glitch {
+            position: relative;
+            color: #00ff9d;
+        }
+        
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+        }
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 #ff00ff;
+            animation: glitch 2s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            left: -2px;
+            text-shadow: 2px 0 #00ffff;
+            animation: glitch 3s infinite linear alternate-reverse;
+        }
+        
+        @keyframes glitch {
+            0% { clip: rect(30px, 9999px, 55px, 0); }
+            20% { clip: rect(10px, 9999px, 85px, 0); }
+        }
+        
+        .scanline::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(transparent 50%, rgba(0, 255, 157, 0.06) 50%);
+            background-size: 100% 4px;
+            animation: scan 8s linear infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes scan { 0% { background-position: 0 0; } 100% { background-position: 0 100%; } }
+        
+        .project-card {
+            transition: all 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 25px rgba(0, 255, 157, 0.4);
+        }
+    </style>
+</head>
+<body class="hacker-bg min-h-screen">
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 w-full bg-black/95 backdrop-blur-md border-b border-[#00ff9d]/30 z-50">
+        <div class="max-w-6xl mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 border-2 border-[#00ff9d] flex items-center justify-center text-xl rotate-45 text-[#00ff9d]">◼</div>
+                <span class="text-2xl tracking-widest neon-text">SHASHANK'S PORTFOLIO</span>
+            </div>
+            
+            <div class="flex items-center gap-8 text-sm tracking-widest">
+                <a href="#about" class="hover:text-[#00ff9d] transition-colors">ABOUT</a>
+                <a href="#expertise" class="hover:text-[#00ff9d] transition-colors">EXPERTISE</a>
+                <a href="#projects" class="hover:text-[#00ff9d] transition-colors">PROJECTS</a>
+                <a href="#clearance" class="hover:text-[#00ff9d] transition-colors">CLEARANCE</a>
+                <a href="#contact" class="hover:text-[#00ff9d] transition-colors">CONTACT</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="min-h-screen flex items-center relative scanline">
+        <div class="max-w-6xl mx-auto px-6 pt-20">
+            <div class="text-center md:text-left">
+                <div class="inline-block px-6 py-2 border border-[#00ff9d]/50 text-[#00ff9d] text-sm tracking-[3px] mb-6">
+                    ETHICAL HACKER &amp; CYBER INVESTIGATOR
+                </div>
+                
+                <h1 class="glitch text-6xl md:text-7xl font-bold leading-none neon-text mb-4" data-text="SHASHANK SHEKHAR BARETH">
+                    SHASHANK SHEKHAR BARETH
+                </h1>
+                
+                <p class="text-2xl text-[#00ff9d]/80 mb-10">
+                    Penetrating defenses.<br>Securing systems.
+                </p>
+                
+                <a href="#contact" 
+                   class="inline-block px-10 py-4 bg-[#00ff9d] text-black font-bold text-lg hover:bg-white transition-all">
+                    CONTACT ME
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-12 left-1/2 flex flex-col items-center">
+            <div class="text-xs tracking-widest text-[#00ff9d]/60 mb-2">SCROLL TO ENTER</div>
+            <i class="fa-solid fa-chevron-down animate-bounce text-2xl text-[#00ff9d]"></i>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-24 border-t border-[#00ff9d]/10">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-5">
+                    <h2 class="text-5xl font-bold neon-text mb-6">WHO AM I?</h2>
+                    <div class="h-1 w-24 bg-[#00ff9d]"></div>
+                </div>
+                <div class="md:col-span-7 text-lg leading-relaxed text-gray-300">
+                    <p class="mb-6">
+                        I am a passionate Ethical Hacker and Cyber Investigator with expertise in offensive and defensive security.
+                    </p>
+                    <p>
+                        My focus lies in identifying vulnerabilities before malicious actors can exploit them.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERTISE -->
+    <section id="expertise" class="py-24 bg-black/70">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-5xl font-bold text-center mb-16 neon-text">AREAS MASTERED</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="terminal p-10 text-center project-card">
+                    <i class="fa-solid fa-bug text-5xl text-[#00ff9d] mb-6"></i>
+                    <h3 class="text-2xl font-bold mb-3">Penetration Testing</h3>
+                    <p class="text-gray-400">Web apps, networks, and infrastructure</p>
+                </div>
+                
+                <div class="terminal p-10 text-center project-card">
+                    <i class="fa-solid fa-globe text-5xl text-[#00ff9d] mb-6"></i>
+                    <h3 class="text-2xl font-bold mb-3">Web Security</h3>
+                    <p class="text-gray-400">Vulnerability assessment &amp; hardening</p>
+                </div>
+                
+                <div class="terminal p-10 text-center project-card">
+                    <i class="fa-solid fa-search text-5xl text-[#00ff9d] mb-6"></i>
+                    <h3 class="text-2xl font-bold mb-3">OSINT</h3>
+                    <p class="text-gray-400">Open Source Intelligence Gathering</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="py-24">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-5xl font-bold text-center mb-4 neon-text">PROJECTS</h2>
+            <p class="text-center text-gray-400 mb-16">Recent Security Projects</p>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project 1 -->
+                <div class="terminal p-8 project-card">
+                    <h3 class="text-xl font-bold mb-3 text-[#00ff9d]">DDoS Attack Simulation using OWASP HTTPDos Tool</h3>
+                    <p class="text-gray-400 mb-6 text-sm">
+                        Simulated a DDoS attack using OWASP HTTPDos tool to analyze web server performance, traffic handling, rate limiting, and mitigation techniques in a controlled environment.
+                    </p>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="terminal p-8 project-card">
+                    <h3 class="text-xl font-bold mb-3 text-[#00ff9d]">Penetration Testing & Vulnerability Assessment</h3>
+                    <p class="text-gray-400 mb-6 text-sm">
+                        Performed reconnaissance, scanning, exploitation, and vulnerability assessment on a simulated corporate network environment.
+                    </p>
+                    <div class="text-xs flex flex-wrap gap-2">
+                        <span class="bg-[#00ff9d]/10 text-[#00ff9d] px-3 py-1">Penetration Testing</span>
+                        <span class="bg-[#00ff9d]/10 text-[#00ff9d] px-3 py-1">Burp Suite</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="terminal p-8 project-card">
+                    <h3 class="text-xl font-bold mb-3 text-[#00ff9d]">Penetration testing on web server</h3>
+                    <p class="text-gray-400 mb-6 text-sm">
+                        Conducted penetration testing on a self-hosted web server to identify vulnerabilities, misconfigurations, weak authentication, and web security issues.
+                    </p>
+                    <div class="text-xs flex flex-wrap gap-2">
+                        <span class="bg-[#00ff9d]/10 text-[#00ff9d] px-3 py-1">Penetration Testing</span>
+                        <span class="bg-[#00ff9d]/10 text-[#00ff9d] px-3 py-1">Web Security</span>  
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- CLEARANCE -->
+    <section id="clearance" class="py-24 bg-black/70">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-5xl font-bold text-center mb-16 neon-text">CYBER INVESTIGATOR &amp; ETHICAL HACKER</h2>
+            
+            <div class="terminal max-w-2xl mx-auto p-12 text-center">
+                <p class="text-lg text-[#00ff9d] mb-8">Certified • Ethical • Professional</p>
+                <div class="grid grid-cols-2 gap-8 text-left">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3"><span class="text-[#00ff9d]">✓</span> Web Application Security</div>
+                        <div class="flex items-center gap-3"><span class="text-[#00ff9d]">✓</span> Network Security</div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3"><span class="text-[#00ff9d]">✓</span> OSINT Specialist</div>
+                        <div class="flex items-center gap-3"><span class="text-[#00ff9d]">✓</span> Vulnerability Research</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-24 border-t border-[#00ff9d]/10">
+        <div class="max-w-2xl mx-auto px-6 text-center">
+            <h2 class="text-5xl font-bold neon-text mb-8">ESTABLISH SECURE CONTACT</h2>
+            <p class="text-gray-400 mb-12">Ready for collaboration or consultation</p>
+            
+            <div class="terminal p-10">
+                <form id="contact-form" class="space-y-6">
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-2">NAME / ALIAS</label>
+                        <input type="text" placeholder="Your name" 
+                               class="w-full bg-black border border-[#00ff9d]/40 p-4 focus:border-[#00ff9d] outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-2">EMAIL / SIGNAL</label>
+                        <input type="email" placeholder="you@email.com" 
+                               class="w-full bg-black border border-[#00ff9d]/40 p-4 focus:border-[#00ff9d] outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-2">MESSAGE</label>
+                        <textarea rows="5" placeholder="Describe your requirement..." 
+                                  class="w-full bg-black border border-[#00ff9d]/40 p-4 focus:border-[#00ff9d] outline-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-5 bg-[#00ff9d] text-black font-bold hover:bg-white transition-all text-lg">
+                        SEND SECURE MESSAGE
+                    </button>
+                </form>
+            </div>
+            
+            <div class="flex justify-center gap-10 mt-12 text-3xl">
+                <a href="#" class="hover:text-[#00ff9d] transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="hover:text-[#00ff9d] transition-colors"><i class="fa-brands fa-github"></i></a>
+                <a href="#" class="hover:text-[#00ff9d] transition-colors"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-[#00ff9d]/20 text-center text-xs text-gray-500">
+        <p>© 2026 Shashank Shekhar Bareth • All Rights Reserved</p>
+    </footer>
+
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert("✅ Message received securely. Shashank will contact you shortly.");
+            this.reset();
+        });
+    </script>
+</body>
+</html>
